@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Liberia Guide App</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Liberia Guide navigation">
+        <div class="brand">
+          <div class="flag-mark" aria-hidden="true">
+            <span></span>
+          </div>
+          <div>
+            <p>Liberia</p>
+            <h1>Guide App</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary">
+          <button class="nav-button active" type="button" data-view="overview" aria-pressed="true">
+            <span>Overview</span>
+          </button>
+          <button class="nav-button" type="button" data-view="counties" aria-pressed="false">
+            <span>Counties</span>
+          </button>
+          <button class="nav-button" type="button" data-view="planner" aria-pressed="false">
+            <span>Planner</span>
+          </button>
+          <button class="nav-button" type="button" data-view="marketplace" aria-pressed="false">
+            <span>Marketplace</span>
+          </button>
+          <button class="nav-button" type="button" data-view="bookings" aria-pressed="false">
+            <span>Bookings</span>
+          </button>
+          <button class="nav-button" type="button" data-view="admin" aria-pressed="false">
+            <span>Admin</span>
+          </button>
+          <button class="nav-button" type="button" data-view="culture" aria-pressed="false">
+            <span>Culture</span>
+          </button>
+          <button class="nav-button" type="button" data-view="quiz" aria-pressed="false">
+            <span>Quiz</span>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="main-panel">
+        <section class="view active" id="overview" aria-labelledby="overview-title">
+          <div class="hero-band">
+            <div>
+              <p class="eyebrow">West Africa • Atlantic coast</p>
+              <h2 id="overview-title">Explore Liberia by place, plan, and culture.</h2>
+              <p class="lead">
+                A compact guide for learning about Liberia, building a first trip outline, and testing what you remember.
+              </p>
+            </div>
+            <div class="flag-large" aria-label="Illustration of the Liberian flag">
+              <div class="star">★</div>
+            </div>
+          </div>
+
+          <div class="stats-grid" aria-label="Quick facts">
+            <article>
+              <span>Capital</span>
+              <strong>Monrovia</strong>
+            </article>
+            <article>
+              <span>Counties</span>
+              <strong>15</strong>
+            </article>
+            <article>
+              <span>Coastline</span>
+              <strong>Atlantic</strong>
+            </article>
+            <article>
+              <span>Known for</span>
+              <strong>History, music, rainforest</strong>
+            </article>
+          </div>
+
+          <div class="two-column">
+            <section class="panel">
+              <h3>Today's focus</h3>
+              <div class="focus-card" id="dailyFocus"></div>
+            </section>
+            <section class="panel">
+              <h3>Saved trip outline</h3>
+              <ul class="saved-list" id="savedOutline"></ul>
+            </section>
+          </div>
+
+          <div class="monetize-strip">
+            <article>
+              <span>Business listings</span>
+              <strong>$15/mo</strong>
+              <p>Hotels, restaurants, guides, drivers, and shops can pay to appear in the app.</p>
+            </article>
+            <article>
+              <span>Sponsored placement</span>
+              <strong>$45/mo</strong>
+              <p>Featured partners get highlighted in the marketplace and trip planner.</p>
+            </article>
+            <article>
+              <span>Booking leads</span>
+              <strong>10%</strong>
+              <p>Earn a referral fee when travelers book a guide, room, ride, or experience.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="counties" aria-labelledby="counties-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">County explorer</p>
+              <h2 id="counties-title">Find a county to learn from.</h2>
+            </div>
+            <label class="search-box">
+              <span>Search</span>
+              <input id="countySearch" type="search" placeholder="Try Nimba, coast, rainforest..." />
+            </label>
+          </div>
+          <div class="county-grid" id="countyGrid"></div>
+        </section>
+
+        <section class="view" id="planner" aria-labelledby="planner-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Trip planner</p>
+              <h2 id="planner-title">Build a simple Liberia itinerary.</h2>
+            </div>
+          </div>
+          <div class="planner-layout">
+            <section class="panel">
+              <h3>Choose your style</h3>
+              <div class="choice-list" id="travelStyles"></div>
+            </section>
+            <section class="panel">
+              <h3>Your outline</h3>
+              <div class="itinerary" id="itinerary"></div>
+              <button class="primary-button" type="button" id="savePlan">Save outline</button>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="marketplace" aria-labelledby="marketplace-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Make money</p>
+              <h2 id="marketplace-title">Featured partners and paid offers.</h2>
+            </div>
+          </div>
+
+          <div class="revenue-grid">
+            <section class="panel">
+              <h3>Featured businesses</h3>
+              <div class="listing-grid" id="listingGrid"></div>
+            </section>
+            <aside class="panel rate-card">
+              <h3>Sell ad space</h3>
+              <div class="price-row">
+                <span>Basic listing</span>
+                <strong>$15/mo</strong>
+              </div>
+              <div class="price-row">
+                <span>Featured listing</span>
+                <strong>$45/mo</strong>
+              </div>
+              <div class="price-row">
+                <span>Homepage sponsor</span>
+                <strong>$99/mo</strong>
+              </div>
+              <p>Use these prices as a starter package when you talk to hotels, restaurants, tour guides, transport services, and event organizers.</p>
+              <div class="payment-setup">
+                <h4>Payment setup</h4>
+                <label>
+                  Your payment link or WhatsApp payment contact
+                  <input id="paymentLink" type="url" placeholder="PayPal, Stripe, mobile-money, or WhatsApp link" />
+                </label>
+                <div class="button-row">
+                  <button class="secondary-button" type="button" id="savePaymentLink">Save link</button>
+                  <button class="secondary-button" type="button" id="testPaymentLink">Test payment</button>
+                </div>
+                <p class="status-text" id="paymentStatus"></p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="revenue-grid lower">
+            <section class="panel">
+              <h3>Premium guide</h3>
+              <div class="premium-box">
+                <div>
+                  <strong>Liberia Traveler Pro</strong>
+                  <p>Offline county guides, sample budgets, safety notes, local phrases, and custom trip plans.</p>
+                </div>
+                <button class="primary-button" type="button" id="buyPremium">Pay $4.99</button>
+              </div>
+              <p class="status-text" id="premiumStatus"></p>
+            </section>
+
+            <section class="panel">
+              <h3>Partner interest form</h3>
+              <form class="partner-form" id="partnerForm">
+                <label>
+                  Business name
+                  <input name="business" required placeholder="Example: Monrovia Beach Tours" />
+                </label>
+                <label>
+                  Service type
+                  <select name="type" required>
+                    <option value="">Choose one</option>
+                    <option>Hotel</option>
+                    <option>Restaurant</option>
+                    <option>Tour guide</option>
+                    <option>Transport</option>
+                    <option>Event</option>
+                    <option>Shop</option>
+                  </select>
+                </label>
+                <label>
+                  Contact
+                  <input name="contact" required placeholder="Phone, WhatsApp, or email" />
+                </label>
+                <button class="primary-button" type="submit">Save partner lead</button>
+              </form>
+              <ul class="lead-list" id="partnerLeads"></ul>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="bookings" aria-labelledby="bookings-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Customer requests</p>
+              <h2 id="bookings-title">Take bookings for trips, ads, and services.</h2>
+            </div>
+          </div>
+
+          <div class="booking-layout">
+            <section class="panel">
+              <h3>New booking</h3>
+              <form class="booking-form" id="bookingForm">
+                <label>
+                  Customer name
+                  <input name="name" required placeholder="Full name" />
+                </label>
+                <label>
+                  Phone or WhatsApp
+                  <input name="phone" required placeholder="Customer contact" />
+                </label>
+                <label>
+                  Service
+                  <select name="service" required>
+                    <option value="">Choose one</option>
+                    <option>Tour booking</option>
+                    <option>Hotel request</option>
+                    <option>Transport request</option>
+                    <option>Restaurant promotion</option>
+                    <option>Business listing</option>
+                    <option>Premium guide</option>
+                  </select>
+                </label>
+                <label>
+                  Preferred date
+                  <input name="date" type="date" required />
+                </label>
+                <label>
+                  Message
+                  <textarea name="message" rows="4" placeholder="Where do they want to go? How many people? Any budget?"></textarea>
+                </label>
+                <div class="button-row">
+                  <button class="primary-button" type="submit">Save and send booking</button>
+                  <button class="secondary-button" type="button" id="clearBookings">Clear saved bookings</button>
+                </div>
+              </form>
+              <p class="status-text" id="bookingStatus"></p>
+            </section>
+
+            <section class="panel">
+              <h3>Saved bookings</h3>
+              <ul class="booking-list" id="bookingList"></ul>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="admin" aria-labelledby="admin-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Owner dashboard</p>
+              <h2 id="admin-title">Approve paid business ads.</h2>
+            </div>
+          </div>
+
+          <section class="panel admin-login" id="adminLogin">
+            <h3>Admin login</h3>
+            <form class="booking-form" id="adminLoginForm">
+              <label>
+                Password
+                <input name="password" type="password" required placeholder="Enter admin password" />
+              </label>
+              <button class="primary-button" type="submit">Unlock dashboard</button>
+            </form>
+            <p class="status-text" id="adminLoginStatus"></p>
+          </section>
+
+          <div id="adminDashboard" hidden>
+            <div class="admin-summary">
+              <article>
+                <span>Pending requests</span>
+                <strong id="pendingCount">0</strong>
+              </article>
+              <article>
+                <span>Paid pending approval</span>
+                <strong id="paidCount">0</strong>
+              </article>
+              <article>
+                <span>Live ads</span>
+                <strong id="liveAdCount">0</strong>
+              </article>
+            </div>
+
+            <div class="admin-layout">
+              <section class="panel">
+                <h3>Business requests</h3>
+                <ul class="admin-list" id="adminLeadList"></ul>
+              </section>
+              <section class="panel">
+                <h3>Live website ads</h3>
+                <ul class="admin-list" id="adminLiveList"></ul>
+              </section>
+            </div>
+
+            <section class="panel admin-settings">
+              <h3>Admin security</h3>
+              <form class="booking-form" id="adminPasswordForm">
+                <label>
+                  New password
+                  <input name="newPassword" type="password" required minlength="4" placeholder="Choose a private password" />
+                </label>
+                <div class="button-row">
+                  <button class="primary-button" type="submit">Change password</button>
+                  <button class="secondary-button" type="button" id="adminLogout">Lock dashboard</button>
+                </div>
+              </form>
+            </section>
+          </div>
+          <p class="status-text" id="adminStatus"></p>
+        </section>
+
+        <section class="view" id="culture" aria-labelledby="culture-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Culture cards</p>
+              <h2 id="culture-title">Quick notes and useful phrases.</h2>
+            </div>
+          </div>
+          <div class="culture-grid" id="cultureGrid"></div>
+        </section>
+
+        <section class="view" id="quiz" aria-labelledby="quiz-title">
+          <div class="quiz-shell">
+            <p class="eyebrow">Knowledge check</p>
+            <h2 id="quiz-title">How much did you pick up?</h2>
+            <div class="quiz-card">
+              <p id="quizProgress"></p>
+              <h3 id="questionText"></h3>
+              <div class="answers" id="answerList"></div>
+              <div class="quiz-footer">
+                <strong id="scoreText">Score: 0</strong>
+                <button class="primary-button" type="button" id="nextQuestion">Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
